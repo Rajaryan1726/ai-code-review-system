@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "bin": {
-    "ai-code-review": "src/index.js"
+    "ai-review": "./src/index.js"
   },
   "dependencies": {
     "commander": "^12.1.0",
