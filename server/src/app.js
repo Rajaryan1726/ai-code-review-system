@@ -4,13 +4,19 @@ import morgan from 'morgan';
 import config from './config/index.js';
 import connectDB from './config/db.js';
 import reviewRoutes from './routes/reviewRoutes.js';
+import webhookRoutes from './routes/webhookRoutes.js';
 import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
 
-app.use(express.json({ limit: '1mb' }));
 app.use(cors());
 app.use(morgan('dev'));
+
+// Mounted before express.json() so the webhook route can access the raw
+// request body (required to verify the GitHub HMAC signature).
+app.use('/api/webhooks', webhookRoutes);
+
+app.use(express.json({ limit: '1mb' }));
 
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
