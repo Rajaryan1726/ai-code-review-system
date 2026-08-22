@@ -1,0 +1,14 @@
+{
+  "name": "cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ai-code-review": "src/index.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "axios": "^1.7.4",
+    "chalk": "^5.3.0"
+  }
+}

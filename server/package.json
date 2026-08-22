@@ -1,0 +1,25 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "nodemon src/app.js",
+    "start": "node src/app.js",
+    "test": "node --experimental-test-module-mocks --test src/core/reviewEngine.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0",
+    "openai": "^4.55.0",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5",
+    "morgan": "^1.10.0",
+    "@octokit/rest": "^21.0.0",
+    "@octokit/webhooks": "^13.2.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

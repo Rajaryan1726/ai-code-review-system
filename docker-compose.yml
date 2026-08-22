@@ -1,0 +1,4 @@
+# Placeholder - services (server, client, mongo, etc.) will be defined here later.
+version: "3.9"
+
+services: {}
