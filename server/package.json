@@ -10,14 +10,18 @@
     "test": "node --experimental-test-module-mocks --test src/core/reviewEngine.test.js"
   },
   "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "@octokit/rest": "^21.0.0",
+    "@octokit/webhooks": "^13.2.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "eslint": "^10.9.0",
+    "eslint-plugin-no-secrets": "^2.3.3",
+    "eslint-plugin-security": "^4.0.1",
     "express": "^4.19.2",
     "mongoose": "^8.5.0",
-    "openai": "^4.55.0",
-    "dotenv": "^16.4.5",
-    "cors": "^2.8.5",
     "morgan": "^1.10.0",
-    "@octokit/rest": "^21.0.0",
-    "@octokit/webhooks": "^13.2.7"
+    "openai": "^4.55.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.4"
