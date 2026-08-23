@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getReviewById } from '../api/reviews';
+import { useReviewsApi } from '../api/useReviewsApi';
 import ReviewResult from '../components/ReviewResult';
 
 export default function ReviewDetailPage() {
+  const { getReviewById } = useReviewsApi();
   const { id } = useParams();
   const [review, setReview] = useState(null);
   const [error, setError] = useState(null);
@@ -23,6 +24,7 @@ export default function ReviewDetailPage() {
           setError(err.message);
         }
       });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   return (

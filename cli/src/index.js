@@ -23,6 +23,16 @@ program
   .argument('<filepath>', 'path to the file to review')
   .option('--api-url <url>', 'backend API base URL', 'http://localhost:5000')
   .action(async (filepath, options) => {
+    const apiKey = process.env.CLI_API_KEY;
+    if (!apiKey || apiKey.trim() === '') {
+      console.error(
+        chalk.red(
+          'CLI_API_KEY environment variable is not set. Set it to the same value as CLI_API_KEY in the server\'s .env before running ai-review.'
+        )
+      );
+      process.exit(1);
+    }
+
     let code;
     try {
       code = fs.readFileSync(filepath, 'utf8');
@@ -44,7 +54,10 @@ program
       const res = await axios.post(
         `${options.apiUrl}/api/reviews`,
         { code, filename },
-        { timeout: 60000 }
+        {
+          timeout: 60000,
+          headers: { 'x-api-key': apiKey },
+        }
       );
       result = res.data;
     } catch (err) {

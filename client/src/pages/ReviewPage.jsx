@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { createReview } from '../api/reviews';
+import { useReviewsApi } from '../api/useReviewsApi';
 import ReviewResult from '../components/ReviewResult';
 import Spinner from '../components/Spinner';
 
 export default function ReviewPage() {
+  const { createReview } = useReviewsApi();
   const [code, setCode] = useState('');
   const [filename, setFilename] = useState('');
   const [loading, setLoading] = useState(false);

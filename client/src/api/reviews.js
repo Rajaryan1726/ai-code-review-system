@@ -1,9 +1,14 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-async function request(path, options) {
+async function request(path, options = {}, token) {
+  const headers = { 'Content-Type': 'application/json', ...options.headers };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   const res = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
     ...options,
+    headers,
   });
 
   let data = null;
@@ -20,17 +25,21 @@ async function request(path, options) {
   return data;
 }
 
-export function createReview({ code, filename, language }) {
-  return request('/api/reviews', {
-    method: 'POST',
-    body: JSON.stringify({ code, filename, language }),
-  });
+export function createReview({ code, filename, language }, token) {
+  return request(
+    '/api/reviews',
+    {
+      method: 'POST',
+      body: JSON.stringify({ code, filename, language }),
+    },
+    token
+  );
 }
 
-export function listReviews() {
-  return request('/api/reviews');
+export function listReviews(token) {
+  return request('/api/reviews', {}, token);
 }
 
-export function getReviewById(id) {
-  return request(`/api/reviews/${id}`);
+export function getReviewById(id, token) {
+  return request(`/api/reviews/${id}`, {}, token);
 }

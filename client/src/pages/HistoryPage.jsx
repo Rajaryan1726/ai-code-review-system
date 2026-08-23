@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { listReviews } from '../api/reviews';
+import { useReviewsApi } from '../api/useReviewsApi';
 import SeverityBadge from '../components/SeverityBadge';
 
 const SEVERITY_ORDER = ['critical', 'high', 'medium', 'low', 'info'];
@@ -13,6 +13,7 @@ function formatDate(value) {
 }
 
 export default function HistoryPage() {
+  const { listReviews } = useReviewsApi();
   const [reviews, setReviews] = useState(null);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ export default function HistoryPage() {
     listReviews()
       .then(setReviews)
       .catch((err) => setError(err.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
