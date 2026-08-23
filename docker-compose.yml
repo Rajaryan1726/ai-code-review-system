@@ -1,4 +1,52 @@
-# Placeholder - services (server, client, mongo, etc.) will be defined here later.
-version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    expose:
+      - "27017"
+    networks:
+      - ai-review-net
+    restart: unless-stopped
 
-services: {}
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    environment:
+      # Overrides whatever MONGO_URI is set to in .env - inside the compose
+      # network, MongoDB is reachable at the service name "mongo", not
+      # "localhost". Local (non-Docker) dev should keep using localhost
+      # in .env; this override only applies to the containerized server.
+      MONGO_URI: mongodb://mongo:27017/ai_code_review
+    ports:
+      - "5000:5000"
+    networks:
+      - ai-review-net
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5000}
+        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY:-}
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+    networks:
+      - ai-review-net
+    restart: unless-stopped
+
+networks:
+  ai-review-net:
+    name: ai-review-net
+
+volumes:
+  mongo-data:
