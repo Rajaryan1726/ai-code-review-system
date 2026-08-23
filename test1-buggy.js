@@ -8,4 +8,8 @@ function unsafeEval(input) {
   return eval(input);
 }
 
-module.exports = { divide, API_SECRET, unsafeEval };
+function concatSql(userId) {
+  return "SELECT * FROM users WHERE id = " + userId;
+}
+
+module.exports = { divide, API_SECRET, unsafeEval, concatSql };
