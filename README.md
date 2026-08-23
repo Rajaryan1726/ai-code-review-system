@@ -19,3 +19,8 @@ A monorepo for an AI-powered code review system: it analyzes code (e.g. via GitH
 ## Status
 
 This is scaffolding only — no business logic (routes, pages, review engine) has been implemented yet.
+
+
+## Webhook test note
+
+This is a docs-only change for Test 2 of the webhook verification.
