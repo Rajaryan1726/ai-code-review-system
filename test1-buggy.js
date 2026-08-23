@@ -4,4 +4,8 @@ function divide(a, b) {
   return a / b;
 }
 
-module.exports = { divide, API_SECRET };
+function unsafeEval(input) {
+  return eval(input);
+}
+
+module.exports = { divide, API_SECRET, unsafeEval };
